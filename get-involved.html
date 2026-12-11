@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Volunteer your skills or make a PayPal, card, or bank transfer contribution with CharityHope.">
+  <meta name="author" content="Godiva Aigbosurea">
+  <title>Get Involved | CharityHope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Charity<span>Hope</span></a>
+      <button id="menu-toggle" class="menu-btn" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav id="primary-nav" class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="get-involved.html" class="active">Get Involved</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <h1>Join Our Mission</h1>
+      <p>Register as a volunteer or complete a direct contribution via PayPal, Card, or Bank Transfer.</p>
+    </div>
+
+    <div class="involved-layout">
+      <form id="involvement-form" class="styled-form" novalidate>
+        <div class="form-group">
+          <label for="full-name">Full Name *</label>
+          <input type="text" id="full-name" name="fullName" required placeholder="e.g., Amara Okafor">
+          <p class="error-msg" id="name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="e.g., amara@example.com">
+          <p class="error-msg" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="role-select">How would you like to help? *</label>
+          <select id="role-select" name="role" required>
+            <option value="">-- Choose an option --</option>
+            <option value="One-Time Donation">One-Time Financial Donation</option>
+            <option value="Monthly Donor Pledge">Monthly Donor Pledge</option>
+            <option value="Community Volunteer">Community Field Volunteer</option>
+            <option value="Tech & Design Mentor">Tech &amp; Design Mentor</option>
+          </select>
+          <p class="error-msg" id="role-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="focus-area">Preferred Program Area</label>
+          <select id="focus-area" name="focusArea">
+            <option value="Education">Education &amp; Literacy</option>
+            <option value="Clean Water">Clean Water Access</option>
+            <option value="Healthcare">Rural Healthcare</option>
+          </select>
+        </div>
+
+        <fieldset class="payment-fieldset">
+          <legend>Contribution &amp; Payment Method</legend>
+
+          <div class="form-group">
+            <label for="currency-select">Currency</label>
+            <select id="currency-select" name="currency">
+              <option value="USD" selected>USD ($)</option>
+              <option value="NGN">NGN (₦)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="amount-label" for="donation-amount">Donation Amount (USD - US Dollars)</label>
+            <div class="amount-presets" role="group" aria-label="Quick donation amounts">
+              <button type="button" class="preset-btn active" data-amount="25">$25</button>
+              <button type="button" class="preset-btn" data-amount="100">$100</button>
+              <button type="button" class="preset-btn" data-amount="250">$250</button>
+              <button type="button" class="preset-btn" data-amount="1000">$1,000</button>
+            </div>
+            <input type="number" id="donation-amount" name="amount" min="0" step="1" value="25" placeholder="Enter any amount (0 for volunteer only)">
+            <p class="error-msg" id="amount-error" aria-live="polite"></p>
+          </div>
+
+          <div class="payment-options">
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="PayPal" checked>
+              <span class="payment-title">PayPal</span>
+              <span class="payment-desc">Fast checkout with PayPal balance or linked account</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Debit / Credit Card">
+              <span class="payment-title">Debit / Credit Card</span>
+              <span class="payment-desc">Visa, Mastercard, or Verve international payment</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Bank Transfer">
+              <span class="payment-title">Direct Bank Transfer</span>
+              <span class="payment-desc">Local or wire transfer pledge confirmation</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="message">Skills or Dedication Note</label>
+          <textarea id="message" name="message" rows="3" placeholder="Optional note or volunteer availability..."></textarea>
+        </div>
+
+        <button type="submit" id="submit-pledge-btn" class="btn btn-paypal">Continue with PayPal ($25 USD)</button>
+      </form>
+
+      <aside class="submission-panel">
+        <h2>Your Saved Commitment</h2>
+        <div id="pledge-summary" class="summary-box">
+          <p>No commitment recorded yet. Fill out the form to register your support.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> CharityHope Foundation. All rights reserved.</p>
+      <p><a href="references.html">Image &amp; Content References</a></p>
+    </div>
+  </footer>
+</body>
+</html>

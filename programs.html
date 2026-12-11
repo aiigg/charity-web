@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore and bookmark CharityHope's active education, clean water, and healthcare initiatives.">
+  <meta name="author" content="Godiva Aigbosurea">
+  <title>Our Programs | CharityHope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Charity<span>Hope</span></a>
+      <button id="menu-toggle" class="menu-btn" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav id="primary-nav" class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html" class="active">Programs</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <h1>Community Programs</h1>
+      <p>Filter initiatives by focus area or save causes you want to support later.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter programs by category">
+      <button class="filter-btn active" data-category="all">All Programs</button>
+      <button class="filter-btn" data-category="Education">Education</button>
+      <button class="filter-btn" data-category="Clean Water">Clean Water</button>
+      <button class="filter-btn" data-category="Healthcare">Healthcare</button>
+      <button class="filter-btn" data-category="saved">Saved (<span id="saved-count">0</span>)</button>
+    </div>
+
+    <div id="programs-grid" class="card-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> CharityHope Foundation. All rights reserved.</p>
+      <p><a href="references.html">Image &amp; Content References</a></p>
+    </div>
+  </footer>
+</body>
+</html>

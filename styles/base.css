@@ -1,0 +1,516 @@
+:root {
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-accent-soft: #eef5f2;
+  --primary: #1b5e4b;
+  --primary-dark: #134436;
+  --accent: #fd7202;
+  --accent-dark: #d95f00;
+  --text-main: #1f2933;
+  --text-muted: #52606d;
+  --border-color: #d9e2ec;
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(31, 41, 51, 0.08);
+  --font-heading: "Merriweather", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+.container {
+  width: min(92%, 1120px);
+  margin-inline: auto;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.menu-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1.4rem;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.main-nav {
+  display: none;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.main-nav.open {
+  display: block;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background-color: var(--bg-accent-soft);
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+/* Hero & Impact Strip */
+.hero {
+  padding: 2.5rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.impact-strip {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 2rem 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.stat-card h2 {
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.stat-card p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Sections & Cards */
+.section {
+  padding: 3rem 0;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.program-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.program-card img {
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.badge {
+  align-self: flex-start;
+  background-color: var(--bg-accent-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.card-body p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.location-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.save-btn {
+  background-color: var(--bg-accent-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.save-btn.saved {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* CTA Banner */
+.cta-banner {
+  background-color: var(--bg-accent-soft);
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+/* Form & Summary Panel */
+.involved-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.styled-form {
+  background-color: var(--bg-surface);
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.error-msg {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.submission-panel {
+  background-color: var(--bg-surface);
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  align-self: start;
+}
+
+.summary-box {
+  background-color: var(--bg-accent-soft);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Darkish Yellow PayPal & Payment Controls */
+.payment-fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--bg-page);
+}
+
+.payment-fieldset legend {
+  font-weight: 700;
+  color: var(--primary);
+  padding: 0 0.5rem;
+}
+
+.amount-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.preset-btn {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn.active {
+  background-color: #d98a00;
+  border-color: #b87100;
+  color: #1f2933;
+}
+
+.payment-options {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.payment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+
+.payment-card input[type="radio"] {
+  width: auto;
+  margin-top: 0.25rem;
+  accent-color: #b87100;
+}
+
+.payment-card span {
+  display: block;
+}
+
+.payment-card:has(input[value="PayPal"]) {
+  border-color: #e09f1f;
+  background-color: #fff9e6;
+}
+
+.payment-card:has(input:checked) {
+  border-color: #b87100;
+  background-color: #f7e4a6;
+}
+
+.payment-title {
+  font-weight: 700;
+  color: #1f2933;
+}
+
+.payment-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-paypal {
+  width: 100%;
+  background-color: #e09612;
+  color: #1f2933;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 1px solid #b87100;
+}
+
+.btn-paypal:hover {
+  background-color: #c78208;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--text-main);
+  color: #ffffff;
+  padding: 1.75rem 0;
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #ffd8b8;
+}
