@@ -3,16 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Image attributions, typography credits, and content references for CharityHope.">
   <meta name="author" content="Godiva Aigbosurea">
-  <title>References | CharityHope</title>
+  <title>References &amp; Attributions | CharityHope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <script src="scripts/main.js" defer></script>
 </head>
 <body>
-  <h1>References &amp; Attributions</h1>
-  <p><a href="index.html">&larr; Back to CharityHope Home</a></p>
-  <ul>
-    <li>Hero &amp; Education Program Photography: Unsplash Community Photographers (unsplash.com).</li>
-    <li>Clean Water &amp; Healthcare Initiative Imagery: Unsplash Open License Photography (unsplash.com).</li>
-    <li>Typography: Merriweather and Plus Jakarta Sans via Google Fonts (fonts.google.com).</li>
-  </ul>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Charity<span>Hope</span></a>
+      <button id="menu-toggle" class="menu-btn" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav id="primary-nav" class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <p class="eyebrow">Attribution &amp; Sources</p>
+      <h1>Image &amp; Content References</h1>
+      <p>All external photography, typography, and placeholder project data used across CharityHope.</p>
+    </div>
+
+    <div class="reference-grid">
+      <article class="reference-card">
+        <h2>Photography (Unsplash License)</h2>
+        <p>All images are used under the free-to-use <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>:</p>
+        <ul class="reference-list">
+          <li><strong>Home Hero Image:</strong> Outdoor schoolchildren learning — <a href="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c" target="_blank" rel="noopener noreferrer">Unsplash Photo 1488521787991</a></li>
+          <li><strong>Rural Digital Classrooms:</strong> Classroom students — <a href="https://images.unsplash.com/photo-1509062522246-3755977927d7" target="_blank" rel="noopener noreferrer">Unsplash Photo 1509062522246</a></li>
+          <li><strong>Solar Borehole Initiative:</strong> Clean flowing tap water — <a href="https://images.unsplash.com/photo-1594398901394-4e34939a4fd0" target="_blank" rel="noopener noreferrer">Unsplash Photo 1594398901394</a></li>
+          <li><strong>Mobile Maternal Clinics:</strong> Healthcare consultation — <a href="https://images.unsplash.com/photo-1576091160550-2173dba999ef" target="_blank" rel="noopener noreferrer">Unsplash Photo 1576091160550</a></li>
+          <li><strong>Girls STEM Scholarship Fund:</strong> Students collaborating with laptop — <a href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" target="_blank" rel="noopener noreferrer">Unsplash Photo 1522202176988</a></li>
+          <li><strong>School Rainwater Harvesting:</strong> Clean water droplets — <a href="https://images.unsplash.com/photo-1538300342682-cf57afb97285" target="_blank" rel="noopener noreferrer">Unsplash Photo 1538300342682</a></li>
+          <li><strong>Community First-Aid Kits:</strong> Medical care supplies — <a href="https://images.unsplash.com/photo-1584515933487-779824d29309" target="_blank" rel="noopener noreferrer">Unsplash Photo 1584515933487</a></li>
+        </ul>
+      </article>
+
+      <article class="reference-card">
+        <h2>Content &amp; Impact Figures</h2>
+        <p>Program descriptions, enrollment numbers (14,200+), borehole counts (68), and funding ratios (94%) are fictionalized sample data created for educational demonstration.</p>
+        <p>No live financial transactions are processed through the volunteer or donation pledge forms.</p>
+      </article>
+
+      <article class="reference-card">
+        <h2>Typography &amp; Code</h2>
+        <ul class="reference-list">
+          <li><strong>Fonts:</strong> <em>Merriweather</em> and <em>Plus Jakarta Sans</em> via <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a>.</li>
+          <li><strong>Author:</strong> Custom HTML5, CSS3, and Vanilla JavaScript authored by Godiva Aigbosurea.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> CharityHope Foundation. All rights reserved.</p>
+      <p><a href="reference.html" class="active">Image &amp; Content References</a></p>
+    </div>
+  </footer>
 </body>
 </html>

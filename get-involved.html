@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Volunteer your skills or make a PayPal, card, or bank transfer contribution with CharityHope.">
+  <meta name="description" content="Volunteer your skills or make a PayPal, card, or direct bank transfer contribution with CharityHope.">
   <meta name="author" content="Godiva Aigbosurea">
   <title>Get Involved | CharityHope</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <main class="container section">
     <div class="section-header">
       <h1>Join Our Mission</h1>
-      <p>Register as a volunteer or complete a direct contribution via PayPal, Card, or Bank Transfer.</p>
+      <p>Register as a volunteer or complete a direct contribution via PayPal, Card, or Direct Bank Transfer.</p>
     </div>
 
     <div class="involved-layout">
@@ -76,9 +76,9 @@
             <label for="currency-select">Currency</label>
             <select id="currency-select" name="currency">
               <option value="USD" selected>USD ($)</option>
-              <option value="NGN">NGN (₦)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
+              <option value="NGN">NGN (&#8358;)</option>
+              <option value="EUR">EUR (&euro;)</option>
+              <option value="GBP">GBP (&pound;)</option>
             </select>
           </div>
 
@@ -97,21 +97,38 @@
           <div class="payment-options">
             <label class="payment-card">
               <input type="radio" name="paymentMethod" value="PayPal" checked>
-              <span class="payment-title">PayPal</span>
-              <span class="payment-desc">Fast checkout with PayPal balance or linked account</span>
+              <span>
+                <span class="payment-title">PayPal</span>
+                <span class="payment-desc">Fast checkout with PayPal balance or linked account</span>
+              </span>
             </label>
 
             <label class="payment-card">
               <input type="radio" name="paymentMethod" value="Debit / Credit Card">
-              <span class="payment-title">Debit / Credit Card</span>
-              <span class="payment-desc">Visa, Mastercard, or Verve international payment</span>
+              <span>
+                <span class="payment-title">Debit / Credit Card</span>
+                <span class="payment-desc">Visa, Mastercard, or Verve international payment</span>
+              </span>
             </label>
 
             <label class="payment-card">
               <input type="radio" name="paymentMethod" value="Bank Transfer">
-              <span class="payment-title">Direct Bank Transfer</span>
-              <span class="payment-desc">Local or wire transfer pledge confirmation</span>
+              <span>
+                <span class="payment-title">Direct Bank Transfer</span>
+                <span class="payment-desc">Local or wire transfer pledge confirmation</span>
+              </span>
             </label>
+
+            <div id="bank-transfer-box" class="bank-transfer-box" hidden>
+              <p class="bank-box-title"><strong>Direct Bank Transfer Details (Sample Account)</strong></p>
+              <p><strong>Account Name:</strong> CharityHope Foundation</p>
+              <p><strong>Bank Name:</strong> First Community Bank</p>
+              <div class="account-row">
+                <p><strong>Account Number:</strong> <span id="bank-account-number">0123456789</span></p>
+                <button type="button" id="copy-account-btn" class="copy-btn">Copy</button>
+              </div>
+              <p class="bank-note">Include your full name and reference code in your transfer narration, then click the button below to record your pledge.</p>
+            </div>
           </div>
         </fieldset>
 
@@ -135,7 +152,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="current-year"></span> CharityHope Foundation. All rights reserved.</p>
-      <p><a href="references.html">Image &amp; Content References</a></p>
+      <p><a href="reference.html">Image &amp; Content References</a></p>
     </div>
   </footer>
 </body>

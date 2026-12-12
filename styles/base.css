@@ -399,7 +399,14 @@ h1, h2, h3 {
   border-radius: 8px;
 }
 
-/* Darkish Yellow PayPal & Payment Controls */
+.transfer-status {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--primary);
+  color: var(--primary-dark);
+}
+
+/* Payment & Direct Bank Transfer Controls */
 .payment-fieldset {
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -483,6 +490,62 @@ h1, h2, h3 {
   color: var(--text-muted);
 }
 
+.bank-transfer-box {
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--primary);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.bank-transfer-box[hidden] {
+  display: none;
+}
+
+.bank-transfer-box p {
+  margin: 0 0 0.4rem;
+}
+
+.bank-box-title {
+  color: var(--primary);
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--bg-accent-soft);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+}
+
+.account-row p {
+  margin: 0;
+}
+
+.copy-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.bank-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
 .btn-paypal {
   width: 100%;
   background-color: #e09612;
@@ -494,6 +557,56 @@ h1, h2, h3 {
 
 .btn-paypal:hover {
   background-color: #c78208;
+}
+
+/* References & Attributions Page */
+.reference-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.reference-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.reference-card h2 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.reference-card p {
+  color: var(--text-muted);
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+
+.reference-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: var(--text-main);
+}
+
+.reference-list li {
+  line-height: 1.5;
+}
+
+.reference-list a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.reference-list a:hover {
+  color: var(--accent-dark);
 }
 
 /* Footer */

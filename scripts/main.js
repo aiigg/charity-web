@@ -16,7 +16,7 @@ const programs = [
     location: "Northern Region, Ghana",
     featured: true,
     description: "Drilling deep-aquifer solar wells so families no longer walk miles for safe drinking water.",
-    image: "https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?auto=format&fit=crop&w=800&q=80",
     alt: "Clean fresh water flowing from a community tap"
   },
   {
@@ -91,9 +91,18 @@ const CURRENCY_CONFIG = {
 const SAVED_KEY = "charityHopeSavedIds";
 const PLEDGE_KEY = "charityHopePledge";
 
+function safeParseJson(raw, fallback) {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
 function getSavedProgramIds() {
-  const raw = localStorage.getItem(SAVED_KEY);
-  return raw ? JSON.parse(raw) : [];
+  const parsed = safeParseJson(localStorage.getItem(SAVED_KEY), []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 function saveProgramIds(ids) {
@@ -160,7 +169,10 @@ function renderFilteredPrograms(category = "all") {
   }
 
   if (filteredList.length === 0) {
-    container.innerHTML = `<p>No programs match this filter yet. Try another category or save a program first.</p>`;
+    const emptyMessage = category === "saved"
+      ? "You have not saved any programs yet. Click Save Program on any initiative to bookmark it."
+      : "No programs match this filter yet. Try another category.";
+    container.innerHTML = `<p>${emptyMessage}</p>`;
     return;
   }
 
@@ -202,7 +214,7 @@ function initProgramFilters() {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      activeCategory = btn.dataset.category;
+      activeCategory = btn.dataset.category || "all";
       renderFilteredPrograms(activeCategory);
     });
   });
@@ -231,6 +243,7 @@ function applyCurrencyAndAmountState(resetToDefault = false) {
   const amountInput = document.querySelector("#donation-amount");
   const submitBtn = document.querySelector("#submit-pledge-btn");
   const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
+  const bankBox = document.querySelector("#bank-transfer-box");
 
   if (!currencySelect) return;
 
@@ -255,22 +268,48 @@ function applyCurrencyAndAmountState(resetToDefault = false) {
     syncActivePresetButton(amountInput.value);
   }
 
+  if (bankBox && selectedMethod) {
+    bankBox.hidden = selectedMethod.value !== "Bank Transfer";
+  }
+
   if (submitBtn && amountInput && selectedMethod) {
     const currentAmount = Number(amountInput.value) || 0;
-    submitBtn.textContent = currentAmount > 0
-      ? `Continue with ${selectedMethod.value} (${formatMoney(currentAmount, code)} ${code})`
-      : "Submit Volunteer Pledge";
+    if (selectedMethod.value === "Bank Transfer" && currentAmount > 0) {
+      submitBtn.textContent = `Record Bank Transfer Pledge (${formatMoney(currentAmount, code)} ${code})`;
+    } else if (currentAmount > 0) {
+      submitBtn.textContent = `Continue with ${selectedMethod.value} (${formatMoney(currentAmount, code)} ${code})`;
+    } else {
+      submitBtn.textContent = "Submit Volunteer Pledge";
+    }
   }
+}
+
+function initCopyAccountButton() {
+  const copyBtn = document.querySelector("#copy-account-btn");
+  const accountSpan = document.querySelector("#bank-account-number");
+  if (!copyBtn || !accountSpan) return;
+
+  copyBtn.addEventListener("click", async () => {
+    const accountText = accountSpan.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(accountText);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy";
+      }, 2000);
+    } catch {
+      copyBtn.textContent = accountText;
+    }
+  });
 }
 
 function renderSavedPledge() {
   const summaryBox = document.querySelector("#pledge-summary");
   const welcomeStatus = document.querySelector("#welcome-status");
-  const raw = localStorage.getItem(PLEDGE_KEY);
+  const pledge = safeParseJson(localStorage.getItem(PLEDGE_KEY), null);
 
-  if (!raw) return;
+  if (!pledge || typeof pledge !== "object") return;
 
-  const pledge = JSON.parse(raw);
   const amountValue = Number(pledge.amount) || 0;
   const currencyCode = pledge.currency || "USD";
   const amountText = amountValue > 0
@@ -282,13 +321,19 @@ function renderSavedPledge() {
   }
 
   if (summaryBox) {
+    const transferInstruction = pledge.paymentMethod === "Bank Transfer" && amountValue > 0
+      ? `<p class="transfer-status"><strong>Transfer Status:</strong> Awaiting bank transfer with reference <strong>${pledge.pledgeRef}</strong>.</p>`
+      : "";
+
     summaryBox.innerHTML = `
+      <p><strong>Reference Code:</strong> ${pledge.pledgeRef || "Pending"}</p>
       <p><strong>Name:</strong> ${pledge.fullName}</p>
       <p><strong>Email:</strong> ${pledge.email}</p>
       <p><strong>Role:</strong> ${pledge.role}</p>
       <p><strong>Focus Area:</strong> ${pledge.focusArea}</p>
       <p><strong>Contribution:</strong> ${amountText}</p>
       <p><strong>Note:</strong> ${pledge.message || "None provided"}</p>
+      ${transferInstruction}
     `;
   }
 }
@@ -327,6 +372,7 @@ function initInvolvementForm() {
     radio.addEventListener("change", () => applyCurrencyAndAmountState(false));
   });
 
+  initCopyAccountButton();
   applyCurrencyAndAmountState(false);
 
   form.addEventListener("submit", (event) => {
@@ -378,7 +424,10 @@ function initInvolvementForm() {
 
     if (!isValid) return;
 
+    const pledgeRef = `CH-${Date.now().toString().slice(-6)}`;
+
     const pledgeData = {
+      pledgeRef,
       fullName,
       email,
       role,

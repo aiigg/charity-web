@@ -26,6 +26,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .reference-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reference-grid .reference-card:first-child {
+    grid-column: 1 / -1;
+  }
+
   .cta-inner {
     flex-direction: row;
     align-items: center;
