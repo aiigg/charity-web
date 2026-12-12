@@ -1,0 +1,277 @@
+/* =========================================================
+   1. BRAND COLOR VARIABLES & GLOBAL RESET
+   ========================================================= */
+:root {
+  --brand-orange: #FD7202;
+  --brand-green: #146c43;
+  --gold-bg: #fff8e7;
+  --gold-border: #d99b26;
+  --gold-btn: #d99316;
+  --gold-btn-hover: #c08010;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --bg-page: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   2. HEADER & LOGO STYLING
+   ========================================================= */
+header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span:first-child { color: var(--brand-green); }
+.logo span:last-child { color: var(--brand-orange); }
+
+.back-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.back-link:hover { color: var(--brand-orange); }
+
+/* =========================================================
+   3. CHECKOUT CARD & SUMMARY BANNER
+   ========================================================= */
+.checkout-wrapper {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.checkout-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.summary-banner {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.summary-banner span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.summary-banner strong {
+  font-size: 1.25rem;
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   4. MODE TABS (TYPE DETAILS VS. SNAP CARD)
+   ========================================================= */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: #f1f5f9;
+  padding: 0.3rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 0.65rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Hide inactive tab panels */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* =========================================================
+   5. FORM INPUTS & CARD BADGES
+   ========================================================= */
+.form-group { margin-bottom: 1.1rem; }
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="tel"] {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.card-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  border: 1px solid var(--border-light);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+/* =========================================================
+   6. CAMERA SNAP BOX & IMAGE PREVIEW
+   ========================================================= */
+.snap-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.snap-box:hover {
+  border-color: var(--brand-orange);
+  background: #fffaf5;
+}
+
+.snap-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.snap-box p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+#cardImageInput { display: none; }
+
+.preview-container {
+  display: none;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.preview-container img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  object-fit: cover;
+}
+
+.retake-btn {
+  margin-top: 0.6rem;
+  background: none;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* =========================================================
+   7. SUBMIT BUTTON & CONFIRMATION MESSAGE
+   ========================================================= */
+.submit-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.9rem;
+  background-color: var(--gold-btn);
+  color: #111827;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:hover { background-color: var(--gold-btn-hover); }
+
+.secure-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.9rem;
+}
+
+.status-message {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  font-size: 0.92rem;
+  font-weight: 500;
+}

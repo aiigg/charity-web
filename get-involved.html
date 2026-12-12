@@ -35,7 +35,7 @@
     </div>
 
     <div class="involved-layout">
-      <form id="involvement-form" class="styled-form" novalidate>
+      <form id="involvement-form" class="styled-form" data-card-checkout-url="card-checkout.html" novalidate>
         <div class="form-group">
           <label for="full-name">Full Name *</label>
           <input type="text" id="full-name" name="fullName" required placeholder="e.g., Amara Okafor">
@@ -96,7 +96,7 @@
 
           <div class="payment-options">
             <label class="payment-card">
-              <input type="radio" name="paymentMethod" value="PayPal" checked>
+              <input type="radio" name="paymentMethod" value="PayPal">
               <span>
                 <span class="payment-title">PayPal</span>
                 <span class="payment-desc">Fast checkout with PayPal balance or linked account</span>
@@ -104,7 +104,7 @@
             </label>
 
             <label class="payment-card">
-              <input type="radio" name="paymentMethod" value="Debit / Credit Card">
+              <input type="radio" name="paymentMethod" value="Debit / Credit Card" checked>
               <span>
                 <span class="payment-title">Debit / Credit Card</span>
                 <span class="payment-desc">Visa, Mastercard, or Verve international payment</span>
@@ -137,7 +137,7 @@
           <textarea id="message" name="message" rows="3" placeholder="Optional note or volunteer availability..."></textarea>
         </div>
 
-        <button type="submit" id="submit-pledge-btn" class="btn btn-paypal">Continue with PayPal ($25 USD)</button>
+        <button type="submit" id="submit-pledge-btn" class="btn btn-paypal">Continue with Debit / Credit Card ($25 USD)</button>
       </form>
 
       <aside class="submission-panel">

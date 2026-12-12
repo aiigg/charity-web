@@ -425,6 +425,8 @@ function initInvolvementForm() {
     if (!isValid) return;
 
     const pledgeRef = `CH-${Date.now().toString().slice(-6)}`;
+    const normalizedAmount = amount || 0;
+    const paymentMethod = selectedMethod ? selectedMethod.value : "PayPal";
 
     const pledgeData = {
       pledgeRef,
@@ -433,12 +435,19 @@ function initInvolvementForm() {
       role,
       focusArea: focusSelect.value,
       currency: currencyCode,
-      amount: amount || 0,
-      paymentMethod: selectedMethod ? selectedMethod.value : "PayPal",
+      amount: normalizedAmount,
+      paymentMethod,
       message: messageInput.value.trim()
     };
 
     localStorage.setItem(PLEDGE_KEY, JSON.stringify(pledgeData));
+
+    if (paymentMethod === "Debit / Credit Card" && normalizedAmount > 0) {
+      const checkoutUrl = form.dataset.cardCheckoutUrl || "card-checkout.html";
+      window.location.href = `${checkoutUrl}?amount=${encodeURIComponent(normalizedAmount)}&currency=${encodeURIComponent(currencyCode)}&ref=${encodeURIComponent(pledgeRef)}`;
+      return;
+    }
+
     renderSavedPledge();
     form.reset();
     if (currencySelect) currencySelect.value = "USD";

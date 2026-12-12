@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Payment – CharityHope</title>
+
+  <!-- Google Fonts matching your CharityHope brand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Link to your separate CSS file -->
+  <link rel="stylesheet" href="styles/card-checkout.css">
+</head>
+<body>
+
+  <!-- SECTION 1: TOP NAVIGATION BAR -->
+  <header>
+    <a href="index.html" class="logo"><span>Charity</span><span>Hope</span></a>
+    <a href="javascript:history.back()" class="back-link">&larr; Back</a>
+  </header>
+
+  <!-- SECTION 2: MAIN PAYMENT CARD CONTAINER -->
+  <main class="checkout-wrapper">
+    <div class="checkout-card">
+
+      <!-- 2A. Donation Amount Display (Populated automatically by JS) -->
+      <div class="summary-banner">
+        <span>Total Donation</span>
+        <strong id="displayTotal">$25 USD</strong>
+      </div>
+
+      <!-- 2B. Mode Switcher Buttons (Toggle between Typing and Snapping) -->
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-btn active" data-target="manualPanel">Type Card Details</button>
+        <button type="button" class="mode-btn" data-target="snapPanel">Snap / Scan Card</button>
+      </div>
+
+      <!-- 2C. Payment Form -->
+      <form id="cardPaymentForm" novalidate>
+
+        <!-- TAB 1: MANUAL CARD INPUTS -->
+        <div id="manualPanel" class="tab-panel active">
+          <div class="form-group">
+            <label for="cardName">Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="e.g. Godiva Aigbosurea" autocomplete="cc-name">
+          </div>
+
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="tel" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number">
+            <div class="card-badges">
+              <span class="badge">VISA</span>
+              <span class="badge">MASTERCARD</span>
+              <span class="badge">VERVE</span>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="cardExpiry">Expiry Date</label>
+              <input type="tel" id="cardExpiry" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+            </div>
+
+            <div class="form-group">
+              <label for="cardCvv">CVV</label>
+              <input type="tel" id="cardCvv" placeholder="123" maxlength="4" autocomplete="cc-csc">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CAMERA SNAP / PHOTO UPLOAD -->
+        <div id="snapPanel" class="tab-panel">
+          <label for="cardImageInput" class="snap-box" id="snapDropArea">
+            <span class="snap-icon">&#128247;</span>
+            <strong>Tap to Snap Card Photo</strong>
+            <p>Opens your phone camera or lets you choose a clear photo of the front of your card.</p>
+          </label>
+          <!-- 'capture="environment"' triggers the back camera on mobile phones -->
+          <input type="file" id="cardImageInput" accept="image/*" capture="environment">
+
+          <!-- Hidden until the user snaps or selects an image -->
+          <div class="preview-container" id="previewContainer">
+            <img id="cardPreviewImg" src="" alt="Captured card preview">
+            <div>
+              <button type="button" class="retake-btn" id="retakeBtn">Retake / Choose Another Photo</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="snapCvv">Confirm 3-Digit CVV (Back of Card)</label>
+            <input type="tel" id="snapCvv" placeholder="123" maxlength="4">
+          </div>
+        </div>
+
+        <!-- 2D. Submit Button & Security Note -->
+        <button type="submit" class="submit-btn" id="payNowBtn">Complete Donation ($25 USD)</button>
+        <p class="secure-note">&#128274; 256-bit encrypted checkout</p>
+
+        <!-- Success message box (Hidden until form is submitted) -->
+        <div class="status-message" id="statusMessage"></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Link to your separate JavaScript file -->
+  <script src="scripts/card-checkout.js"></script>
+</body>
+</html>
