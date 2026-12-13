@@ -88,6 +88,17 @@ const CURRENCY_CONFIG = {
   }
 };
 
+const WALLET_INFO = {
+  "Apple Pay": {
+    title: "Apple Pay Express Checkout",
+    desc: "Apple Pay authenticates with Face ID or Touch ID and passes an encrypted token to your connected payment processor over HTTPS."
+  },
+  "Google Pay": {
+    title: "Google Pay Express Checkout",
+    desc: "Google Pay lets donors pay in one tap using saved Google Wallet cards through your connected payment processor."
+  }
+};
+
 const SAVED_KEY = "charityHopeSavedIds";
 const PLEDGE_KEY = "charityHopePledge";
 
@@ -236,7 +247,19 @@ function syncActivePresetButton(amountValue) {
   });
 }
 
+function getMethodEndpoint(form, paymentMethod) {
+  if (!form) return "";
+  if (paymentMethod === "Apple Pay") {
+    return (form.dataset.applePayUrl || form.dataset.gatewayUrl || "").trim();
+  }
+  if (paymentMethod === "Google Pay") {
+    return (form.dataset.googlePayUrl || form.dataset.gatewayUrl || "").trim();
+  }
+  return (form.dataset.gatewayUrl || "").trim();
+}
+
 function applyCurrencyAndAmountState(resetToDefault = false) {
+  const form = document.querySelector("#involvement-form");
   const currencySelect = document.querySelector("#currency-select");
   const amountLabel = document.querySelector("#amount-label");
   const presetButtons = document.querySelectorAll(".preset-btn");
@@ -244,11 +267,16 @@ function applyCurrencyAndAmountState(resetToDefault = false) {
   const submitBtn = document.querySelector("#submit-pledge-btn");
   const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
   const bankBox = document.querySelector("#bank-transfer-box");
+  const walletNoticeBox = document.querySelector("#wallet-notice-box");
+  const walletNoticeTitle = document.querySelector("#wallet-notice-title");
+  const walletNoticeDesc = document.querySelector("#wallet-notice-desc");
 
   if (!currencySelect) return;
 
   const code = currencySelect.value;
   const config = CURRENCY_CONFIG[code] || CURRENCY_CONFIG.USD;
+  const methodValue = selectedMethod ? selectedMethod.value : "Apple Pay";
+  const endpoint = getMethodEndpoint(form, methodValue);
 
   if (amountLabel) {
     amountLabel.textContent = `Donation Amount (${code} - ${config.name})`;
@@ -268,18 +296,35 @@ function applyCurrencyAndAmountState(resetToDefault = false) {
     syncActivePresetButton(amountInput.value);
   }
 
-  if (bankBox && selectedMethod) {
-    bankBox.hidden = selectedMethod.value !== "Bank Transfer";
+  if (bankBox) {
+    bankBox.hidden = methodValue !== "Bank Transfer";
   }
 
-  if (submitBtn && amountInput && selectedMethod) {
-    const currentAmount = Number(amountInput.value) || 0;
-    if (selectedMethod.value === "Bank Transfer" && currentAmount > 0) {
-      submitBtn.textContent = `Record Bank Transfer Pledge (${formatMoney(currentAmount, code)} ${code})`;
-    } else if (currentAmount > 0) {
-      submitBtn.textContent = `Continue with ${selectedMethod.value} (${formatMoney(currentAmount, code)} ${code})`;
+  if (walletNoticeBox && walletNoticeTitle && walletNoticeDesc) {
+    const walletDetails = WALLET_INFO[methodValue];
+    if (walletDetails) {
+      walletNoticeBox.hidden = false;
+      walletNoticeTitle.textContent = walletDetails.title;
+      walletNoticeDesc.textContent = walletDetails.desc;
     } else {
+      walletNoticeBox.hidden = true;
+    }
+  }
+
+  if (submitBtn && amountInput) {
+    const currentAmount = Number(amountInput.value) || 0;
+    const formatted = `${formatMoney(currentAmount, code)} ${code}`;
+
+    if (currentAmount <= 0) {
       submitBtn.textContent = "Submit Volunteer Pledge";
+    } else if (methodValue === "Bank Transfer") {
+      submitBtn.textContent = `Record Bank Transfer Pledge (${formatted})`;
+    } else if (methodValue === "Apple Pay" || methodValue === "Google Pay") {
+      submitBtn.textContent = `Donate with ${methodValue} (${formatted})`;
+    } else if (endpoint) {
+      submitBtn.textContent = `Continue with ${methodValue} (${formatted})`;
+    } else {
+      submitBtn.textContent = `Record ${methodValue} Pledge (${formatted})`;
     }
   }
 }
@@ -305,10 +350,19 @@ function initCopyAccountButton() {
 
 function renderSavedPledge() {
   const summaryBox = document.querySelector("#pledge-summary");
+  const clearBtn = document.querySelector("#clear-pledge-btn");
   const welcomeStatus = document.querySelector("#welcome-status");
   const pledge = safeParseJson(localStorage.getItem(PLEDGE_KEY), null);
 
-  if (!pledge || typeof pledge !== "object") return;
+  if (!pledge || typeof pledge !== "object") {
+    if (summaryBox) {
+      summaryBox.innerHTML = "<p>No commitment recorded yet. Fill out the form to register your support.</p>";
+    }
+    if (clearBtn) {
+      clearBtn.hidden = true;
+    }
+    return;
+  }
 
   const amountValue = Number(pledge.amount) || 0;
   const currencyCode = pledge.currency || "USD";
@@ -321,9 +375,12 @@ function renderSavedPledge() {
   }
 
   if (summaryBox) {
-    const transferInstruction = pledge.paymentMethod === "Bank Transfer" && amountValue > 0
-      ? `<p class="transfer-status"><strong>Transfer Status:</strong> Awaiting bank transfer with reference <strong>${pledge.pledgeRef}</strong>.</p>`
-      : "";
+    let statusNote = "";
+    if (amountValue > 0) {
+      statusNote = pledge.paymentMethod === "Bank Transfer"
+        ? `<p class="transfer-status"><strong>Status:</strong> Awaiting bank transfer with reference <strong>${pledge.pledgeRef}</strong>.</p>`
+        : `<p class="transfer-status"><strong>Status:</strong> Pledge recorded for ${pledge.paymentMethod} (Ref: <strong>${pledge.pledgeRef}</strong>).</p>`;
+    }
 
     summaryBox.innerHTML = `
       <p><strong>Reference Code:</strong> ${pledge.pledgeRef || "Pending"}</p>
@@ -333,9 +390,23 @@ function renderSavedPledge() {
       <p><strong>Focus Area:</strong> ${pledge.focusArea}</p>
       <p><strong>Contribution:</strong> ${amountText}</p>
       <p><strong>Note:</strong> ${pledge.message || "None provided"}</p>
-      ${transferInstruction}
+      ${statusNote}
     `;
   }
+
+  if (clearBtn) {
+    clearBtn.hidden = false;
+  }
+}
+
+function initClearPledgeButton() {
+  const clearBtn = document.querySelector("#clear-pledge-btn");
+  if (!clearBtn) return;
+
+  clearBtn.addEventListener("click", () => {
+    localStorage.removeItem(PLEDGE_KEY);
+    renderSavedPledge();
+  });
 }
 
 function initInvolvementForm() {
@@ -373,6 +444,7 @@ function initInvolvementForm() {
   });
 
   initCopyAccountButton();
+  initClearPledgeButton();
   applyCurrencyAndAmountState(false);
 
   form.addEventListener("submit", (event) => {
@@ -426,7 +498,7 @@ function initInvolvementForm() {
 
     const pledgeRef = `CH-${Date.now().toString().slice(-6)}`;
     const normalizedAmount = amount || 0;
-    const paymentMethod = selectedMethod ? selectedMethod.value : "PayPal";
+    const paymentMethod = selectedMethod ? selectedMethod.value : "Apple Pay";
 
     const pledgeData = {
       pledgeRef,
@@ -442,17 +514,19 @@ function initInvolvementForm() {
 
     localStorage.setItem(PLEDGE_KEY, JSON.stringify(pledgeData));
 
-    if (paymentMethod === "Debit / Credit Card" && normalizedAmount > 0) {
-      const checkoutUrl = form.dataset.cardCheckoutUrl || "card-checkout.html";
-      window.location.href = `${checkoutUrl}?amount=${encodeURIComponent(normalizedAmount)}&currency=${encodeURIComponent(currencyCode)}&ref=${encodeURIComponent(pledgeRef)}`;
+    const endpoint = getMethodEndpoint(form, paymentMethod);
+    if (endpoint && paymentMethod !== "Bank Transfer" && normalizedAmount > 0) {
+      const targetUrl = new URL(endpoint, window.location.href);
+      targetUrl.searchParams.set("amount", String(normalizedAmount));
+      targetUrl.searchParams.set("currency", currencyCode);
+      targetUrl.searchParams.set("email", email);
+      targetUrl.searchParams.set("method", paymentMethod);
+      targetUrl.searchParams.set("ref", pledgeRef);
+      window.location.href = targetUrl.toString();
       return;
     }
 
     renderSavedPledge();
-    form.reset();
-    if (currencySelect) currencySelect.value = "USD";
-    if (amountInput) amountInput.value = "25";
-    applyCurrencyAndAmountState(false);
   });
 }
 

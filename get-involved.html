@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Volunteer your skills or make a PayPal, card, or direct bank transfer contribution with CharityHope.">
+  <meta name="description" content="Volunteer your skills or make an Apple Pay, Google Pay, Card, PayPal, or direct bank transfer contribution with CharityHope.">
   <meta name="author" content="Godiva Aigbosurea">
   <title>Get Involved | CharityHope</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +31,19 @@
   <main class="container section">
     <div class="section-header">
       <h1>Join Our Mission</h1>
-      <p>Register as a volunteer or complete a direct contribution via PayPal, Card, or Direct Bank Transfer.</p>
+      <p>Register as a volunteer or complete a contribution via Apple Pay, Google Pay, Card, PayPal, or Direct Bank Transfer.</p>
     </div>
 
     <div class="involved-layout">
-      <form id="involvement-form" class="styled-form" data-card-checkout-url="card-checkout.html" novalidate>
+      <!-- Plug in your gateway or wallet endpoints when ready -->
+      <form
+        id="involvement-form"
+        class="styled-form"
+        data-gateway-url=""
+        data-apple-pay-url=""
+        data-google-pay-url=""
+        novalidate
+      >
         <div class="form-group">
           <label for="full-name">Full Name *</label>
           <input type="text" id="full-name" name="fullName" required placeholder="e.g., Amara Okafor">
@@ -96,18 +104,34 @@
 
           <div class="payment-options">
             <label class="payment-card">
-              <input type="radio" name="paymentMethod" value="PayPal">
+              <input type="radio" name="paymentMethod" value="Apple Pay" checked>
               <span>
-                <span class="payment-title">PayPal</span>
-                <span class="payment-desc">Fast checkout with PayPal balance or linked account</span>
+                <span class="payment-title">Apple Pay</span>
+                <span class="payment-desc">Express checkout with Face ID, Touch ID, or Apple Wallet</span>
               </span>
             </label>
 
             <label class="payment-card">
-              <input type="radio" name="paymentMethod" value="Debit / Credit Card" checked>
+              <input type="radio" name="paymentMethod" value="Google Pay">
+              <span>
+                <span class="payment-title">Google Pay</span>
+                <span class="payment-desc">Fast one-tap payment using your saved Google Wallet cards</span>
+              </span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Debit / Credit Card">
               <span>
                 <span class="payment-title">Debit / Credit Card</span>
-                <span class="payment-desc">Visa, Mastercard, or Verve international payment</span>
+                <span class="payment-desc">Visa, Mastercard, Verve, or prepaid gift cards</span>
+              </span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="PayPal">
+              <span>
+                <span class="payment-title">PayPal</span>
+                <span class="payment-desc">Checkout with your PayPal balance or linked bank/card</span>
               </span>
             </label>
 
@@ -118,6 +142,11 @@
                 <span class="payment-desc">Local or wire transfer pledge confirmation</span>
               </span>
             </label>
+
+            <div id="wallet-notice-box" class="bank-transfer-box">
+              <p class="bank-box-title"><strong id="wallet-notice-title">Apple Pay Express Checkout</strong></p>
+              <p id="wallet-notice-desc" class="bank-note">Apple Pay uses your connected payment processor token on Safari/iOS/Mac over HTTPS. Your pledge details are saved first before launching checkout.</p>
+            </div>
 
             <div id="bank-transfer-box" class="bank-transfer-box" hidden>
               <p class="bank-box-title"><strong>Direct Bank Transfer Details (Sample Account)</strong></p>
@@ -137,7 +166,7 @@
           <textarea id="message" name="message" rows="3" placeholder="Optional note or volunteer availability..."></textarea>
         </div>
 
-        <button type="submit" id="submit-pledge-btn" class="btn btn-paypal">Continue with Debit / Credit Card ($25 USD)</button>
+        <button type="submit" id="submit-pledge-btn" class="btn btn-paypal">Donate with Apple Pay ($25 USD)</button>
       </form>
 
       <aside class="submission-panel">
@@ -145,6 +174,7 @@
         <div id="pledge-summary" class="summary-box">
           <p>No commitment recorded yet. Fill out the form to register your support.</p>
         </div>
+        <button type="button" id="clear-pledge-btn" class="copy-btn" hidden>Clear Saved Commitment</button>
       </aside>
     </div>
   </main>
